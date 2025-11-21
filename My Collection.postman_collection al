@@ -1,0 +1,281 @@
+{
+	"info": {
+		"_postman_id": "5a9f0c95-e7c2-4805-858c-e7619a5f39c0",
+		"name": "My Collection",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48015823",
+		"_collection_link": "https://alfarizalfan255-1322292.postman.co/workspace/alfanalfariz's-Workspace~97f3f827-2d00-4b9c-873f-b38d783e948c/collection/48015823-5a9f0c95-e7c2-4805-858c-e7619a5f39c0?action=share&source=collection_link&creator=48015823"
+	},
+	"item": [
+		{
+			"name": "requstGetdata movies",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Header Content-Type adalah application/json\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"});",
+							"",
+							"pm.test(\"Body respons adalah sebuah array\", function () {",
+							"const jsonData = pm.response.json();",
+							"pm.expect(jsonData).to.be.an('array');",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3400/movies",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3400",
+					"path": [
+						"movies"
+					]
+				},
+				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+			},
+			"response": []
+		},
+		{
+			"name": "requestPost data movies",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+							"});",
+							"",
+							"pm.test(\"Status respons adalah 201 Created\", () => {",
+							"pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Respons berisi ID film yang baru dibuat dan menyimpannya\", () => {",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData.id).to.be.a('number');",
+							"    pm.collectionVariables.set(\"createdMovieId\", jsonData.id);",
+							"    });",
+							"",
+							"    "
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"title\": \"Parasite\",\n    \"director\": \"Bong joo-ho\",\n    \"year\": 1980\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3400/movies",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3400",
+					"path": [
+						"movies"
+					]
+				},
+				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+			},
+			"response": []
+		},
+		{
+			"name": "requestgetid movies",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status respons adalah 200 OK\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"//---\r",
+							"pm.test(\"Respons adalah objek dengan skema yang benar\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.be.an('object');\r",
+							"    // Pastikan semua field yang diharapkan ada, termasuk 'id', 'title', 'director', dan 'year'\r",
+							"    pm.expect(jsonData).to.have.all.keys('id', 'title', 'director','year'); \r",
+							"});\r",
+							"//---\r",
+							"pm.test(\"Nilai ID di dalam respons sesuai dengan yang diminta\",\r",
+							"// Perhatikan cara penulisan fungsi callback, tanda panah '=>' dan pembuka kurawal '{'\r",
+							"() => { \r",
+							"    const jsonData = pm.response.json();\r",
+							"    // Jika request yang Anda uji adalah GET /movies/2\r",
+							"    pm.expect(jsonData.id).to.eql(2); \r",
+							"    // JANGAN LUPA TANDA KURUNG KURAWAL PENUTUP '}'\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3400/movies/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3400",
+					"path": [
+						"movies",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "requetsputid movies",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test (\"Status respons adalah 200 ok\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Parasite\",\r\n    \"director\": \"Bong joo-ho\",\r\n    \"year\": 1980\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3400/movies/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3400",
+					"path": [
+						"movies",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "requestmovies",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status respons adalah 204 No Content\", () => {\r",
+							"pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3400/movies/{{createdMovieId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3400",
+					"path": [
+						"movies",
+						"{{createdMovieId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "createdMovieId",
+			"value": ""
+		}
+	]
+}
